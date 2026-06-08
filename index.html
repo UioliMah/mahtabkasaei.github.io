@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mahtab Kasaei — SOC Lead & DevOps</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f8f7f3;
+  --bg2:#ffffff;
+  --text:#18181b;
+  --muted:#6b6b72;
+  --accent:#1a4f8f;
+  --accent-light:#e8f0fb;
+  --border:#e3e1d9;
+  --tag-bg:#eef3fb;
+  --tag:#1a4f8f;
+  --green:#166534;
+  --green-bg:#dcfce7;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(248,247,243,0.93);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;
+}
+.logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);text-decoration:none;}
+.nav-links{display:flex;gap:1.75rem;list-style:none;}
+.nav-links a{font-size:0.8rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-btn{padding:0.5rem 1.25rem;background:var(--accent);color:#fff;border-radius:5px;font-size:0.82rem;font-weight:500;text-decoration:none;transition:background 0.2s;}
+.nav-btn:hover{background:#133c72;}
+
+/* HERO */
+#hero{
+  max-width:1080px;margin:0 auto;
+  padding:5.5rem 2.5rem 4rem;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:4rem;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.25rem;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
+h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.8rem,4.5vw,4rem);
+  line-height:1.08;color:var(--text);
+  margin-bottom:1.25rem;
+}
+h1 em{font-style:italic;color:var(--accent);}
+.tagline{font-size:1.02rem;color:var(--muted);max-width:430px;line-height:1.7;margin-bottom:0.75rem;}
+.location{font-size:0.85rem;color:var(--muted);margin-bottom:2rem;display:flex;align-items:center;gap:0.4rem;}
+.hero-cta{display:flex;gap:0.85rem;flex-wrap:wrap;}
+.btn{display:inline-block;padding:0.65rem 1.4rem;border-radius:5px;font-size:0.88rem;font-weight:500;text-decoration:none;transition:all 0.18s;}
+.btn-p{background:var(--accent);color:#fff;}
+.btn-p:hover{background:#133c72;}
+.btn-o{border:1.5px solid var(--border);color:var(--text);}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);}
+
+/* Hero right — stats */
+.hero-cards{display:flex;flex-direction:column;gap:1rem;}
+.hcard{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.35rem;}
+.hcard .num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--accent);line-height:1;}
+.hcard .lbl{font-size:0.78rem;color:var(--muted);margin-top:0.35rem;line-height:1.45;}
+.hcard-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.hcard-wide{display:flex;align-items:center;gap:1rem;}
+.hcard-icon{width:42px;height:42px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+
+/* DIVIDER */
+hr{border:none;border-top:1px solid var(--border);}
+
+/* GENERIC SECTION */
+.sec{max-width:1080px;margin:0 auto;padding:5rem 2.5rem;}
+.sec-label{font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem;}
+.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;margin-bottom:2.5rem;max-width:580px;}
+
+/* EXPERIENCE */
+.exp-item{display:grid;grid-template-columns:190px 1fr;gap:2.5rem;border-top:1px solid var(--border);padding:2.25rem 0;}
+.exp-item:last-child{border-bottom:1px solid var(--border);}
+.exp-meta{padding-top:3px;}
+.exp-co{font-size:0.92rem;font-weight:600;color:var(--accent);margin-bottom:0.2rem;}
+.exp-dates{font-size:0.78rem;color:var(--muted);}
+.exp-badge{display:inline-block;font-size:0.68rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:99px;margin-top:0.5rem;}
+.badge-lead{background:#dbeafe;color:#1e40af;}
+.badge-side{background:#fef3c7;color:#92400e;}
+.exp-role{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:0.6rem;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.45rem;}
+.exp-bullets li{font-size:0.88rem;color:var(--muted);padding-left:1.1rem;position:relative;line-height:1.6;}
+.exp-bullets li::before{content:"→";position:absolute;left:0;color:var(--accent);font-size:0.78rem;top:2px;}
+
+/* SKILLS */
+#skills{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.25rem;}
+.sg{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.4rem;}
+.sg h4{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.9rem;}
+.tags{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.tag{display:inline-block;padding:0.3rem 0.75rem;background:var(--tag-bg);color:var(--tag);border-radius:99px;font-size:0.77rem;font-weight:500;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.25rem;}
+.proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.65rem;display:flex;flex-direction:column;gap:0.6rem;transition:border-color 0.2s,transform 0.2s;}
+.proj-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.proj-cat{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+.proj-card h3{font-size:1rem;font-weight:600;color:var(--text);}
+.proj-card p{font-size:0.85rem;color:var(--muted);line-height:1.6;flex:1;}
+.proj-impact{font-size:0.8rem;font-weight:600;color:var(--green);background:var(--green-bg);display:inline-block;padding:0.2rem 0.7rem;border-radius:99px;margin-top:0.25rem;}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;}
+.edu-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;}
+.edu-card .deg{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:0.45rem;}
+.edu-card h4{font-size:0.97rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;}
+.edu-card span{font-size:0.82rem;color:var(--muted);}
+
+.certs-wrap{margin-top:2.5rem;}
+.certs-title{font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:1rem;}
+.cert-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.cert-tag{display:inline-block;padding:0.3rem 0.85rem;background:var(--bg);border:1px solid var(--border);border-radius:99px;font-size:0.78rem;color:var(--muted);}
+
+/* CONTACT */
+#contact{text-align:center;padding:6rem 2.5rem;}
+#contact .sec-title{margin:0 auto 0.75rem;}
+#contact p{color:var(--muted);font-size:0.97rem;max-width:420px;margin:0 auto 2.25rem;line-height:1.65;}
+.contact-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.contact-pill{display:flex;align-items:center;gap:0.5rem;padding:0.6rem 1.25rem;border:1.5px solid var(--border);border-radius:99px;font-size:0.87rem;color:var(--text);text-decoration:none;transition:all 0.2s;}
+.contact-pill:hover{border-color:var(--accent);color:var(--accent);}
+.contact-pill.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.contact-pill.primary:hover{background:#133c72;}
+
+footer{text-align:center;padding:1.75rem;font-size:0.8rem;color:var(--muted);border-top:1px solid var(--border);}
+
+@media(max-width:750px){
+  #hero{grid-template-columns:1fr;}
+  .hero-cards{display:none;}
+  .exp-item{grid-template-columns:1fr;}
+  nav .nav-links,.nav-btn{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#hero">Mahtab Kasaei</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-btn" href="mailto:kasaaemahtab@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-eyebrow"><span class="dot"></span>SOC Lead · DevOps · DevSecOps</div>
+    <h1>Hi, I'm<br/><em>Mahtab</em><br/>Kasaei.</h1>
+    <p class="tagline">Cybersecurity professional specialising in SOC operations, SIEM engineering, threat intelligence, and digital forensics — with a growing passion for DevOps and cloud automation.</p>
+    <p class="location">📍 Tehran, Iran</p>
+    <div class="hero-cta">
+      <a class="btn btn-p" href="#experience">View Experience</a>
+      <a class="btn btn-o" href="mailto:kasaaemahtab@gmail.com">Email Me</a>
+    </div>
+  </div>
+  <div class="hero-cards">
+    <div class="hcard-row">
+      <div class="hcard">
+        <div class="num">4+</div>
+        <div class="lbl">Years in security operations</div>
+      </div>
+      <div class="hcard">
+        <div class="num">40%</div>
+        <div class="lbl">IR time reduction via SOAR</div>
+      </div>
+    </div>
+    <div class="hcard hcard-wide">
+      <div class="hcard-icon">🛡️</div>
+      <div>
+        <div style="font-weight:600;font-size:0.93rem;">MITRE ATT&CK</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Detection engineering across all SOC tiers</div>
+      </div>
+    </div>
+    <div class="hcard hcard-wide">
+      <div class="hcard-icon">⚙️</div>
+      <div>
+        <div style="font-weight:600;font-size:0.93rem;">DevOps in Progress</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Docker, Kubernetes, Ansible, Jenkins, Git</div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr/>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="sec">
+  <p class="sec-label">Career</p>
+  <h2 class="sec-title">Professional experience</h2>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-co">Shatel.co</div>
+      <div class="exp-dates">04/2026 – Present</div>
+      <span class="exp-badge badge-side">Side Role</span>
+    </div>
+    <div>
+      <div class="exp-role">DevOps Engineer</div>
+      <ul class="exp-bullets">
+        <li>Installing and working with Docker Swarm for container orchestration</li>
+        <li>Configuring and managing Ansible for infrastructure automation</li>
+        <li>Setting up Jenkins CI/CD pipelines</li>
+        <li>Installing and working with Elasticsearch</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-co">Shatel.co</div>
+      <div class="exp-dates">10/2025 – Present</div>
+      <span class="exp-badge badge-lead">Current Role</span>
+    </div>
+    <div>
+      <div class="exp-role">SOC Team Lead</div>
+      <ul class="exp-bullets">
+        <li>Reengineered SIEM architecture — data ingestion, indexing, and pipeline flows — improving stability and detection reliability</li>
+        <li>Designed advanced tuning and suppression frameworks, significantly reducing alert fatigue while maintaining detection precision</li>
+        <li>Developed enterprise-grade Splunk dashboards for SOC visibility, threat hunting, endpoint coverage, and performance analytics</li>
+        <li>Authored correlation searches covering lateral movement, LOLBAS activity, privilege escalation, anomalous PowerShell usage, and persistence</li>
+        <li>Built leadership dashboards tracking EPS, ingestion trends, license utilisation, and overall SIEM health</li>
+        <li>Developed playbooks, technical documentation, and updated SOC processes during architectural changes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-co">Tapsi.co</div>
+      <div class="exp-dates">03/2024 – 10/2025</div>
+    </div>
+    <div>
+      <div class="exp-role">SOC Senior Expert</div>
+      <ul class="exp-bullets">
+        <li>Led advanced SOC operations and mentored Tier-1 analysts</li>
+        <li>Developed and tuned MITRE ATT&CK-based detections</li>
+        <li>Investigated complex incidents and performed root cause analysis</li>
+        <li>Integrated automated threat intelligence workflows</li>
+        <li>Built Splunk and Elastic dashboards; automated case workflows in The Hive</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-co">Taracell</div>
+      <div class="exp-dates">10/2023 – 03/2024</div>
+    </div>
+    <div>
+      <div class="exp-role">SOC T2 Analyst</div>
+      <ul class="exp-bullets">
+        <li>Conducted incident response and digital forensics investigations</li>
+        <li>Performed threat hunting and root cause analysis</li>
+        <li>Configured AlienVault SIEM and developed detection use cases</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-co">Taracell</div>
+      <div class="exp-dates">04/2022 – 10/2023</div>
+    </div>
+    <div>
+      <div class="exp-role">SOC T1 Analyst</div>
+      <ul class="exp-bullets">
+        <li>Managed Tier-1 SOC operations — alert triage, anomaly investigation</li>
+        <li>Assisted with system hardening and firewall configuration tasks</li>
+        <li>Built dashboards for threat visibility across monitored environments</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<hr/>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="sec">
+  <p class="sec-label">Expertise</p>
+  <h2 class="sec-title">Technical skills</h2>
+  <div class="skills-grid">
+    <div class="sg">
+      <h4>SIEM</h4>
+      <div class="tags">
+        <span class="tag">Splunk</span>
+        <span class="tag">Elastic Stack</span>
+        <span class="tag">AlienVault</span>
+        <span class="tag">MITRE Detections</span>
+      </div>
+    </div>
+    <div class="sg">
+      <h4>Threat Intel & SOAR</h4>
+      <div class="tags">
+        <span class="tag">MISP</span>
+        <span class="tag">The Hive</span>
+        <span class="tag">Shuffle</span>
+        <span class="tag">Threat Hunting</span>
+      </div>
+    </div>
+    <div class="sg">
+      <h4>DevOps</h4>
+      <div class="tags">
+        <span class="tag">Docker</span>
+        <span class="tag">Swarm</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">Git</span>
+        <span class="tag">Nexus OSS</span>
+        <span class="tag">Prometheus</span>
+      </div>
+    </div>
+    <div class="sg">
+      <h4>SOC Operations</h4>
+      <div class="tags">
+        <span class="tag">Incident Response</span>
+        <span class="tag">Playbook Design</span>
+        <span class="tag">SOC Leadership</span>
+        <span class="tag">Tier Mentoring</span>
+      </div>
+    </div>
+    <div class="sg">
+      <h4>Forensics & Endpoint</h4>
+      <div class="tags">
+        <span class="tag">Memory Analysis</span>
+        <span class="tag">Disk Forensics</span>
+        <span class="tag">XDR/EDR</span>
+        <span class="tag">Sysmon</span>
+        <span class="tag">Windows Hardening</span>
+      </div>
+    </div>
+    <div class="sg">
+      <h4>Cloud & Automation</h4>
+      <div class="tags">
+        <span class="tag">Azure Security</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Python</span>
+        <span class="tag">SOAR</span>
+        <span class="tag">MITRE ATT&CK</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <p class="sec-label">Work</p>
+  <h2 class="sec-title">Key projects & achievements</h2>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <p class="proj-cat">SOAR Automation</p>
+      <h3>Automated Threat Intel Integration</h3>
+      <p>Built an end-to-end automated threat intelligence pipeline using MISP, The Hive, and Shuffle — automating IOC ingestion, alert enrichment, and case creation.</p>
+      <span class="proj-impact">↓ 40% IR response time</span>
+    </div>
+    <div class="proj-card">
+      <p class="proj-cat">SIEM Engineering</p>
+      <h3>Enterprise Splunk Architecture</h3>
+      <p>Clustered Search Heads and Indexers at Shatel; optimised indexes.conf, props.conf, and transforms.conf; built SOC-wide dashboards for threat hunting and SIEM health.</p>
+    </div>
+    <div class="proj-card">
+      <p class="proj-cat">Detection Engineering</p>
+      <h3>MITRE ATT&CK Detection Framework</h3>
+      <p>Implemented MITRE ATT&CK-based detection coverage across all SOC tiers, authoring correlation searches for lateral movement, LOLBAS, privilege escalation, and persistence.</p>
+    </div>
+    <div class="proj-card">
+      <p class="proj-cat">SOC Operations</p>
+      <h3>SOC Tier Leadership</h3>
+      <p>Built and led SOC team structure from T1 through expert level — developing playbooks, mentoring analysts, and implementing processes that reduced alert fatigue significantly.</p>
+    </div>
+  </div>
+</section>
+<hr/>
+
+<!-- EDUCATION -->
+<section id="education" class="sec">
+  <p class="sec-label">Learning</p>
+  <h2 class="sec-title">Education & certifications</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="deg">MBA</div>
+      <h4>Project Management</h4>
+      <span>Tehran University · 2025</span>
+    </div>
+    <div class="edu-card">
+      <div class="deg">MSc</div>
+      <h4>Computer Engineering</h4>
+      <span>IAU · 2024 – Present</span>
+    </div>
+    <div class="edu-card">
+      <div class="deg">BSc</div>
+      <h4>Computer Engineering</h4>
+      <span>IAU · GPA 3.5</span>
+    </div>
+  </div>
+
+  <div class="certs-wrap">
+    <p class="certs-title">Certifications</p>
+    <div class="cert-tags">
+      <span class="cert-tag">Splunk Security Operations 2023</span>
+      <span class="cert-tag">Azure Security 2024</span>
+      <span class="cert-tag">Digital Forensics Essentials 2024</span>
+      <span class="cert-tag">Windows Forensics 2024</span>
+      <span class="cert-tag">Linux Forensics 2023</span>
+      <span class="cert-tag">Network Forensics & Threat Hunting 2023</span>
+      <span class="cert-tag">Purple / Red / Blue Team 2023–2024</span>
+      <span class="cert-tag">SOC T1 · T2 · Expert 2023–2024</span>
+      <span class="cert-tag">OWASP Top 10 – 2021</span>
+      <span class="cert-tag">Docker 2025</span>
+      <span class="cert-tag">Kubernetes 2025</span>
+      <span class="cert-tag">Git 2026</span>
+      <span class="cert-tag">Ansible 2026</span>
+    </div>
+  </div>
+</section>
+<hr/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="sec-label">Get in Touch</p>
+  <h2 class="sec-title" style="margin:0 auto 0.75rem;">Open to new opportunities</h2>
+  <p>Available for SOC Lead, Security Manager, and DevOps/DevSecOps roles.<br/>Let's connect and build something secure.</p>
+  <div class="contact-row">
+    <a class="contact-pill primary" href="mailto:kasaaemahtab@gmail.com">✉ kasaaemahtab@gmail.com</a>
+    <a class="contact-pill" href="https://linkedin.com/in/MahtabKasaei" target="_blank">LinkedIn ↗</a>
+    <a class="contact-pill" href="tel:+989213633430">📞 +98 921 363 3430</a>
+  </div>
+</section>
+
+<footer>© 2026 · Mahtab Kasaei · SOC Lead & DevOps Engineer · Tehran, Iran</footer>
+
+</body>
+</html>
